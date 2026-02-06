@@ -1,32 +1,43 @@
 "use client";
+
 import { motion } from "framer-motion";
+import { Typewriter } from "react-simple-typewriter";
 
 export default function Hero() {
   return (
-    <section className="h-screen flex flex-col justify-center items-center text-center bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900">
+    <section className="min-h-screen flex flex-col justify-center items-center text-center">
+
       <motion.h1
-        className="text-6xl font-extrabold mb-4 text-white"
-        initial={{ y: -50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
+        className="text-6xl md:text-7xl font-bold text-green-400"
       >
-        Hi, I'm Aditya Raj
+        Aditya Raj Choudhary
       </motion.h1>
-      <motion.p
-        className="text-2xl mb-8 text-gray-300"
-        initial={{ y: 50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 1, delay: 0.5 }}
-      >
-        Full Stack Developer | Problem Solver
-      </motion.p>
+
+      {/* Typing Text */}
+      <p className="mt-4 text-xl text-gray-400">
+        <Typewriter
+          words={["Full Stack Developer", "Problem Solver", "Tech Enthusiast"]}
+          loop
+          cursor
+          cursorStyle="_"
+          typeSpeed={80}
+          deleteSpeed={50}
+          delaySpeed={1500}
+        />
+      </p>
+
+      {/* Resume */}
       <motion.a
-        href="#projects"
-        className="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 transition-all shadow-lg text-white"
         whileHover={{ scale: 1.1 }}
+        href="/Resume.pdf"
+        className="mt-8 px-8 py-3 border border-green-400 text-green-400 rounded hover:bg-green-400 hover:text-black transition"
       >
-        View My Work
+        Download Resume
       </motion.a>
+
     </section>
   );
 }

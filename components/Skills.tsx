@@ -1,35 +1,53 @@
 "use client";
-import { motion } from "framer-motion";
-import { SiJavascript, SiReact, SiNodedotjs, SiMongodb, SiCplusplus } from "react-icons/si";
+
+import { SiReact, SiNodedotjs, SiMongodb, SiJavascript } from "react-icons/si";
 
 
 const skills = [
-  { name: "JavaScript", icon: <SiJavascript size={40} /> },
-  { name: "React", icon: <SiReact size={40} /> },
-  { name: "Node.js", icon: <SiNodedotjs size={40} /> }, // <-- fixed
-  { name: "MongoDB", icon: <SiMongodb size={40} /> },
-  { name: "C++", icon: <SiCplusplus size={40} /> },
+  { name: "React", icon: <SiReact /> },
+  { name: "Node.js", icon: <SiNodedotjs />
+ },
+  { name: "MongoDB", icon: <SiMongodb /> },
+  { name: "JavaScript", icon: <SiJavascript /> },
 ];
-
 
 export default function Skills() {
   return (
-    <section id="skills" className="min-h-screen flex flex-col items-center p-8">
-      <h2 className="text-4xl font-bold mb-8 text-white">Skills</h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
-        {skills.map((skill, i) => (
-          <motion.div
-            key={i}
-            className="bg-white/10 backdrop-blur-md rounded-xl p-6 flex flex-col items-center hover:scale-110 transition-all cursor-pointer"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.2 }}
-          >
-            {skill.icon}
-            <p className="mt-2 text-white">{skill.name}</p>
-          </motion.div>
-        ))}
+    <section
+      id="skills"
+      className="min-h-screen px-10 py-20 bg-zinc-950"
+    >
+      <h2 className="text-4xl text-green-400 text-center mb-12">
+        About & Skills
+      </h2>
+
+      <div className="flex flex-col md:flex-row gap-12 items-center max-w-6xl mx-auto">
+
+        {/* Image */}
+        <img
+          src="/me.jpg"
+          className="w-64 rounded-xl grayscale hover:grayscale-0 transition"
+        />
+
+        {/* Skills */}
+        <div className="grid grid-cols-2 gap-8 text-4xl">
+
+          {skills.map((s, i) => (
+            <div
+              key={i}
+              className="group flex flex-col items-center gap-2"
+            >
+              <div className="text-green-400 group-hover:scale-125 transition">
+                {s.icon}
+              </div>
+
+              <span className="text-sm opacity-0 group-hover:opacity-100 text-gray-300 transition">
+                {s.name}
+              </span>
+            </div>
+          ))}
+
+        </div>
       </div>
     </section>
   );

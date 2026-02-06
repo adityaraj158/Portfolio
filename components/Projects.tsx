@@ -1,50 +1,50 @@
 "use client";
+
 import { motion } from "framer-motion";
 
 const projects = [
   {
-    name: "Portfolio Website",
-    description: "My personal portfolio built with Next.js & Tailwind CSS",
-    link: "https://github.com/adityaraj158/webnew",
-  },
-  {
-    name: "Calculator App",
-    description: "A JavaScript calculator with dynamic UI",
+    title: "Portfolio Website",
+    desc: "Next.js + Tailwind Portfolio",
     link: "#",
   },
   {
-    name: "Login System",
-    description: "MERN stack login system with authentication",
+    title: "Auth System",
+    desc: "Secure Login App",
     link: "#",
   },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="min-h-screen flex flex-col items-center p-8">
-      <h2 className="text-4xl font-bold mb-8 text-white">Projects</h2>
-      <div className="grid md:grid-cols-3 gap-8">
-        {projects.map((project, i) => (
+    <section
+      id="projects"
+      className="min-h-screen px-10 py-20 bg-gradient-to-b from-black to-zinc-900"
+    >
+      <h2 className="text-4xl text-green-400 text-center mb-12">
+        Projects
+      </h2>
+
+      <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+
+        {projects.map((p, i) => (
           <motion.div
             key={i}
-            className="bg-white/10 backdrop-blur-md rounded-xl p-6 hover:scale-105 transition-all shadow-xl cursor-pointer"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.2 }}
+            whileHover={{ scale: 1.05 }}
+            className="border border-green-400/30 p-6 rounded-xl bg-black/50"
           >
-            <h3 className="text-2xl font-semibold mb-2 text-white">{project.name}</h3>
-            <p className="mb-4 text-gray-300">{project.description}</p>
+            <h3 className="text-xl text-green-400">{p.title}</h3>
+            <p className="text-gray-400 mt-2">{p.desc}</p>
+
             <a
-              href={project.link}
-              target="_blank"
-              className="text-blue-400 hover:underline"
-              rel="noopener noreferrer"
+              href={p.link}
+              className="inline-block mt-4 text-green-400 underline"
             >
               View Project
             </a>
           </motion.div>
         ))}
+
       </div>
     </section>
   );
